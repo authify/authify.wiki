@@ -325,25 +325,31 @@ Authify automatically generates a self-signed certificate for SAML signing. To u
 
 <!-- TODO: add a screenshot of certificate management page -->
 
-## Managing Application Groups
+## Managing Groups
 
-Application Groups allow you to control which users can see and access specific OAuth applications on their dashboard.
+Groups serve two purposes in Authify:
+1. **Organize users** - Group users by team, department, or project
+2. **Control application access** - Manage which users can see and access specific OAuth applications on their dashboard
 
-### Creating an Application Group
+### Creating a Group
 
-1. Navigate to `/{org-slug}/application-groups`
-2. Click **"New Application Group"**
+1. Navigate to `/{org-slug}/groups`
+2. Click **"New Group"**
 3. Enter a name (e.g., "Engineering Team")
-4. Select OAuth applications to include in the group
-5. Select users who should have access to these applications
-6. Click **"Create Application Group"**
+4. Add a description (optional)
+5. Click **"Create Group"**
 
-<!-- TODO: add a screenshot of application groups page -->
+After creating the group, you can:
+- Add users to the group
+- Add OAuth applications to the group (users in the group will see these apps on their dashboard)
+
+<!-- TODO: add a screenshot of groups page -->
 
 **Benefits:**
 - Users only see applications they're allowed to access
-- Organize applications by team, department, or project
+- Organize users by team, department, or project
 - Simplify the user experience for large organizations
+- Manage group memberships via the UI or Management API
 
 ## User Self-Service Features
 
@@ -357,7 +363,7 @@ https://{org-slug}.authify.example.com/user/dashboard
 ```
 
 Features:
-- View assigned applications (based on application groups)
+- View assigned applications (based on groups)
 - Launch applications via single sign-on
 - Manage profile information
 - Change password
@@ -484,8 +490,8 @@ By default, organization self-registration is disabled. To change this:
 **Problem:** Users can't see an OAuth application on their dashboard
 
 **Solution:**
-1. Verify the application is assigned to an Application Group
-2. Confirm the user is a member of that Application Group
+1. Verify the application is assigned to a Group
+2. Confirm the user is a member of that Group
 3. Check that OAuth is enabled in organization settings
 
 For more troubleshooting help, see the [Operations Guide](Operations#troubleshooting) or [open an issue](https://github.com/authify/authify/issues).

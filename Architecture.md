@@ -71,6 +71,7 @@ Organizations store dynamic feature flags and per-scope rate limits:
 | --- | --- | --- |
 | **Organization** | Tenant boundary | Holds feature flags & domain settings |
 | **User** | Auth principal | Scoped to one organization; roles (admin/user) |
+| **Group** | User & app organization | Groups users together and controls OAuth and SAML app visibility for users |
 | **OAuth Application** | OIDC/OAuth client | Redirect URIs, grant types, scopes |
 | **Authorization Code / Tokens** | OAuth artifacts | Short-lived codes, access & refresh tokens |
 | **SAML Service Provider** | External SP config | ACS/SLO URLs, attribute mapping, certificate usage |

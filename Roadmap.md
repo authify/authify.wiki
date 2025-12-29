@@ -28,14 +28,21 @@ A consolidated view of completed, in-progress, and planned features for Authify.
 
 ### Administration & UI
 - Bootstrap 5 responsive dashboard (users, apps, SAML providers, certificates, groups)
-- Application Groups with per-user visibility scoping
-- Rate limiting configuration UI (per org)
+- Groups with user organization and app visibility scoping
+- Rate limiting configuration UI (per org) with hierarchical quotas
 
 ### Security & Configuration
 - Configurable per-organization feature toggles (OAuth2, SAML, invitations)
 - IdP certificate management (self-signed generation & activation)
 - Prometheus metrics (HTTP, DB, VM, business metrics)
 - Security headers & CSRF protections
+
+### Management API
+- Complete Groups Management API (CRUD, member management, filtering/pagination)
+- OAuth scopes for groups (groups:read, groups:write)
+- Modular OpenAPI documentation architecture (refactored from 1975-line monolith)
+- Comprehensive API schemas with examples for all resources
+- Live interactive API documentation at https://api.authify.pw/docs/api
 
 ### Infrastructure & Delivery
 - Dockerfile (multi-stage) & docker-compose for dev
@@ -178,4 +185,4 @@ Open issues with the `feature-request` label or start a discussion thread. High-
 
 ---
 
-*Last updated: 2025-10-07*
+*Last updated: 2025-12-29*

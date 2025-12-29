@@ -130,8 +130,8 @@ Management API scopes control what actions your application can perform:
 | `invitations:write` | Create, update, delete invitations |
 | `applications:read` | Read OAuth applications |
 | `applications:write` | Create, update, delete OAuth applications |
-| `application_groups:read` | Read application groups |
-| `application_groups:write` | Manage application groups |
+| `groups:read` | Read groups and memberships |
+| `groups:write` | Manage groups, users, and application assignments |
 | `saml:read` | Read SAML service providers |
 | `saml:write` | Manage SAML service providers |
 | `certificates:read` | Read IdP certificates |
@@ -171,9 +171,12 @@ curl -H "Authorization: Bearer authify_pat_..." \
 Browse the API interactively with a modern, searchable interface:
 
 ```
-Development:  http://localhost:4000/docs
-Production:   https://auth.yourcompany.com/docs
+Development:  http://localhost:4000/docs/api
+Production:   https://auth.yourcompany.com/docs/api
+Live Demo:    https://api.authify.pw/docs/api
 ```
+
+The live demo site provides a read-only view of the full API documentation with examples.
 
 Features:
 - Try-it-out functionality to test endpoints
