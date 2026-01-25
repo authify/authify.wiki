@@ -10,6 +10,7 @@ Authify is a multi-tenant identity provider built with Elixir and Phoenix that d
 - [Operations](Operations) – deployment targets, metrics, backups, scaling
 - [Security](Security) – hardening checklist, responsible disclosure, roadmap items
 - [Roadmap](Roadmap) – priorities, completed work, planned initiatives
+- [User’s Guide](User-Guide) – sign-in, MFA, dashboard, and self-service basics
 
 ## Audience Map
 
