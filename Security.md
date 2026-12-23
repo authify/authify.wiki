@@ -48,6 +48,7 @@ See [Architecture](Architecture#rate-limiting) for rate limiting configuration.
 | **SAML** | Rotate signing certs periodically (procedure documented below) | ⏳ Manual |
 | **OAuth** | Monitor token issuance volume & anomalous scope escalation | ⏳ Manual |
 | **Sessions** | Set secure cookies behind TLS; review idle/absolute timeout policies | ✅ Configured |
+| **Trusted proxies** | Narrow default RFC1918 + loopback `TRUSTED_PROXIES` to exact proxy IPs/CIDRs or disable; restrict network reachability to the proxy | ⚠️ Recommended |
 | **Rate Limits** | Tune quotas for production traffic profile | ✅ Configurable |
 | **Logging** | Add structured audit logging before broad external use | ⏳ Roadmap |
 
@@ -97,6 +98,71 @@ config :authify, AuthifyWeb.Endpoint,
     certfile: System.get_env("SSL_CERT_PATH")
   ]
 ```
+
+## Trusted Proxies and Client IP Hardening
+
+Authify uses the resolved client IP for IP-based rate limits, audit logs, and
+MFA trusted-device records. `X-Forwarded-For` is honored only when the direct TCP
+peer matches the trusted proxy list, and the forwarded chain is walked from
+right to left, skipping trusted proxies. All other peers use their direct
+socket address.
+
+### Default behavior
+
+By default Authify trusts:
+
+- RFC1918 private ranges: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
+- Loopback: `127.0.0.0/8`, `::1/128` (for same-host reverse proxies such as nginx)
+
+This makes typical internal deployments, same-host nginx proxies, and
+Kubernetes ingresses work without extra configuration. The tradeoff is that
+other workloads on the same private network could connect directly and spoof
+`X-Forwarded-For`, so this default should be hardened for production.
+
+### Hardening checklist
+
+1. **Narrow `TRUSTED_PROXIES` to exact proxies.** Set the `TRUSTED_PROXIES`
+   environment variable (comma-separated IPs/CIDRs) or application config
+   `config :authify, :trusted_proxies, [...]` to only the proxy/ingress
+   addresses that connect directly to Authify.
+
+   ```bash
+   # nginx on the same host
+   TRUSTED_PROXIES="127.0.0.1,::1"
+
+   # Kubernetes ingress controller pods (use your actual pod/node CIDR)
+   TRUSTED_PROXIES="10.42.0.0/16"
+   ```
+
+   To ignore `X-Forwarded-For` entirely (for example when Authify is exposed
+   directly), set `TRUSTED_PROXIES=""` or configure `:trusted_proxies` as `[]`.
+
+2. **Restrict who can reach Authify.** NetworkPolicy, firewall rules, or
+   private networking should allow HTTP traffic to Authify only from the
+   reverse proxy/ingress. Do not rely on a broad private CIDR if untrusted pods
+   or users share that network.
+
+3. **Configure the proxy to sanitize forwarding headers.** Ensure the edge
+   proxy overwrites or appends `X-Forwarded-For` with the real client address
+   and drops untrusted client-supplied values as appropriate. For nginx as the
+   edge proxy:
+
+   ```nginx
+   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   proxy_set_header X-Real-IP $remote_addr;
+   ```
+
+   If there is another trusted load balancer in front of nginx, configure
+   nginx's `real_ip` module for that balancer so the forwarded chain remains
+   accurate.
+
+4. **Verify behavior.** Check that requests from an untrusted source cannot
+   change the rate-limit or audit IP by sending a spoofed `X-Forwarded-For`
+   header, and confirm login/MFA rate limits and audit entries show the real
+   client address.
+
+Configuration is validated at startup; malformed entries fail boot with an
+explicit error naming `TRUSTED_PROXIES` or `:trusted_proxies`.
 
 ## Secrets Management
 
